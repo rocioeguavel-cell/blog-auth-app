@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlogFlow — Mi Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="app-body">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="blog.html" class="logo">BlogFlow</a>
+      <nav class="header-nav">
+        <span class="user-greeting" id="user-greeting"></span>
+        <button class="btn-logout" onclick="handleLogout()">Cerrar sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="app-main">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Mis publicaciones</h2>
+        <p class="page-subtitle" id="post-count">Cargando...</p>
+      </div>
+      <a href="editor.html" class="btn-primary btn-new">
+        <span class="btn-icon">+</span> Nueva publicación
+      </a>
+    </div>
+
+    <!-- Buscador -->
+    <div class="search-bar">
+      <input type="search" id="search-input" placeholder="Buscar publicaciones..." oninput="filterPosts(this.value)" />
+    </div>
+
+    <!-- Lista de posts -->
+    <div class="posts-grid" id="posts-grid">
+      <!-- Se rellena con JS -->
+    </div>
+
+    <!-- Estado vacío -->
+    <div class="empty-state hidden" id="empty-state">
+      <div class="empty-icon">✍️</div>
+      <h3>Aún no tienes publicaciones</h3>
+      <p>¡Empieza a escribir tu primera entrada!</p>
+      <a href="editor.html" class="btn-primary">Crear mi primera entrada</a>
+    </div>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/posts.js"></script>
+  <script src="../js/blog.js"></script>
+</body>
+</html>

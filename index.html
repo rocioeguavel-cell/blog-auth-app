@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlogFlow — Acceder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-body">
+
+  <div class="auth-split">
+    <!-- Panel izquierdo decorativo -->
+    <div class="auth-hero">
+      <div class="hero-noise"></div>
+      <div class="hero-content">
+        <div class="logo">BlogFlow</div>
+        <h1 class="hero-title">Tu espacio<br/><em>para escribir.</em></h1>
+        <p class="hero-sub">Crea, edita y comparte tus ideas con el mundo.</p>
+        <div class="hero-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel derecho con formularios -->
+    <div class="auth-panel">
+      <div class="auth-card">
+        <!-- Tabs -->
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="tab-login" role="tab" aria-selected="true" onclick="switchTab('login')">Iniciar sesión</button>
+          <button class="tab" id="tab-register" role="tab" aria-selected="false" onclick="switchTab('register')">Registrarse</button>
+        </div>
+
+        <!-- Mensajes de error / éxito -->
+        <div class="alert" id="alert" aria-live="polite"></div>
+
+        <!-- Formulario Login -->
+        <div id="form-login" class="form-section">
+          <div class="form-group">
+            <label for="login-email">Correo electrónico</label>
+            <input type="email" id="login-email" placeholder="tu@correo.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="login-pass">Contraseña</label>
+            <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <button class="btn-primary" onclick="handleLogin()">Entrar <span class="btn-arrow">→</span></button>
+        </div>
+
+        <!-- Formulario Registro -->
+        <div id="form-register" class="form-section hidden">
+          <div class="form-group">
+            <label for="reg-name">Nombre completo</label>
+            <input type="text" id="reg-name" placeholder="Tu nombre" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Correo electrónico</label>
+            <input type="email" id="reg-email" placeholder="tu@correo.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="reg-pass">Contraseña <small>(mín. 6 caracteres)</small></label>
+            <input type="password" id="reg-pass" placeholder="••••••••" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label for="reg-pass2">Confirmar contraseña</label>
+            <input type="password" id="reg-pass2" placeholder="••••••••" autocomplete="new-password" />
+          </div>
+          <button class="btn-primary" onclick="handleRegister()">Crear cuenta <span class="btn-arrow">→</span></button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
